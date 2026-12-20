@@ -9,5 +9,8 @@ fn main() {
     let bad = cache_prefetch::prefetch_keys(c, 12, 10, 2);
     assert(!bad.ok && bad.rc == 1);
     assert(cache_prefetch::prefetch_diagnostic(bad.rc) == "invalid stride, depth, or cache capacity");
+    // edge coverage
+    let inv = cache_prefetch::prefetch_keys(c, 0, 10, 2);
+    assert(!inv.ok && inv.rc == 1);
     print("E2E OK");
 }
