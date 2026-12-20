@@ -1,6 +1,6 @@
 # k-cache-prefetch
 
-K0699 · 预测预取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0699 · 预测预取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 顺序步长预测预取引擎，根据最近两次访问键计算步长并在容量上限内预取至多 depth 个后续键，绝不越界增长。
 
@@ -11,7 +11,7 @@ K0699 · 预测预取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_prefetch;`：
 
 ```sh
-k add kense-labs/k-cache-prefetch --version "^0.1.0"
+k add kense-labs/k-cache-prefetch --version "^0.1.1"
 k lock
 k audit
 ```
