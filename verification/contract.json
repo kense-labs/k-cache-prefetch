@@ -1,0 +1,8 @@
+{
+  "scope": "顺序步长预测预取引擎，根据最近两次访问键计算步长并在容量上限内预取至多 depth 个后续键，绝不越界增长。",
+  "domain": "步长 -1..2、预取深度 0..3 与剩余缓存空位 0..3 共 48 组预取调度。",
+  "mutant": [
+    "    let to_fetch = if depth < room { depth } else { room };",
+    "    let to_fetch = depth;"
+  ]
+}
