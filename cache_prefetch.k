@@ -1,7 +1,7 @@
 namespace cache_prefetch;
 
 import std;
-import .internal.core;
+import .internal.cache_prefetch_core;
 
 struct PrefetchCache {
     cap:  i64     = 8,
@@ -25,7 +25,7 @@ fn prefetch_keys(c: PrefetchCache&, prev_key: i64, cur_key: i64, depth: i64) -> 
     if prev_key <= 0 || cur_key <= 0 || depth <= 0 || c.cap <= 0 || c.cap > 16 {
         return PrefetchReport { ok: false, rc: 1, stride: 0, fetched: 0 };
     }
-    let stride = core::detect_stride(prev_key, cur_key);
+    let stride = cache_prefetch_core::detect_stride(prev_key, cur_key);
     if stride <= 0 {
         return PrefetchReport { ok: false, rc: 1, stride: stride, fetched: 0 };
     }

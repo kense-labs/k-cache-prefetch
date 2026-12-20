@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_prefetch_core;
 
 import std;
 
